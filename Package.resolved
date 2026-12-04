@@ -1,5 +1,5 @@
 {
-  "originHash" : "2b90742621d66c6f10a91efb64e6827d8d5e8725270d9717e27e81574dabf549",
+  "originHash" : "53193a49cf134555a2c9a5927b7c319f8f45437a4f3b053f00549a820a00cc8b",
   "pins" : [
     {
       "identity" : "grammar",
@@ -51,8 +51,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/hakkabon/Language-Tooling.git",
       "state" : {
-        "revision" : "cbe4da54173bb937831c47cbcc85442c509aee9a",
-        "version" : "0.10.1"
+        "revision" : "3a5081c803fcda16b5823f2bd7687b1b32e1bbcd",
+        "version" : "0.10.2"
       }
     },
     {
@@ -60,8 +60,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/hakkabon/Lexer.git",
       "state" : {
-        "revision" : "81ecdee11a9ad5d62653d6e03c4817fa3c3bb38f",
-        "version" : "0.9.1"
+        "revision" : "aec609e7b166c1e894e9f043599dc9f02252ef65",
+        "version" : "0.12.2"
       }
     },
     {

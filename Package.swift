@@ -7,7 +7,7 @@ let package = Package(
     products: [.library(name: "DOTLanguage", targets: ["DOTLanguage"])],
     dependencies: [
         .package(url: "https://github.com/hakkabon/Grammar.git", .upToNextMinor(from: "0.9.1")),
-        .package(url: "https://github.com/hakkabon/Lexer.git", .upToNextMinor(from: "0.9.1")),
+        .package(url: "https://github.com/hakkabon/Lexer.git", .upToNextMinor(from: "0.12.2")),
         .package(url: "https://github.com/hakkabon/Parser.git", .upToNextMinor(from: "0.12.1")),
         .package(url: "https://github.com/hakkabon/Incremental-Parsing.git", .upToNextMinor(from: "0.33.0")),
         .package(url: "https://github.com/hakkabon/Language-Tooling.git", .upToNextMinor(from: "0.10.2")),
