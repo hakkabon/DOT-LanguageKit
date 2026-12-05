@@ -219,10 +219,16 @@ private struct DOTStructureValidator {
         ]).validate(delimiterTokens, endOffset: endOffset)
         diagnostics += balanced.diagnostics.map {
             .init(
-                severity: $0.severity, message: $0.message, range: $0.range,
+                id: $0.id, severity: $0.severity, message: $0.message, range: $0.range,
                 expected: $0.expected.map(DOTLexicon.spelling))
         }
-        recoveryEdits += balanced.repairs.compactMap(providerEdit)
+        // The delimiter validator emits one diagnostic per repair in order.
+        // Preserve that association so consumers can offer the repair on its row.
+        recoveryEdits += zip(balanced.repairs, balanced.diagnostics).compactMap { repair, diagnostic in
+            guard let edit = providerEdit(repair) else { return nil }
+            return .init(action: edit.action, expected: diagnostic.expected.map(DOTLexicon.spelling),
+                         cost: edit.cost, diagnosticID: diagnostic.id)
+        }
 
         let expectedEdge = graphKind == "GRAPH" ? "UNDIRECTED_EDGE" : "DIRECTED_EDGE"
         for token in tokens {

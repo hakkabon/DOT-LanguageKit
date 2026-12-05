@@ -37,4 +37,12 @@ struct DOTProviderTests {
             return false
         })
     }
+    @Test func delimiterRepairsHaveMatchingDiagnosticRows() async throws {
+        let result = try await DOTProvider().makeSession().analyze(.init(
+            text: "digraph G { a -> b;", revision: .init(1)))
+        for edit in result.recoveryEdits {
+            #expect(result.diagnostics.contains { $0.id == edit.diagnosticID })
+        }
+    }
+
 }
