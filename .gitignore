@@ -1,3 +1,6 @@
 .build/
 .swiftpm/
 .DS_Store
+
+# SwiftPM editable dependencies (local development only)
+/Packages/
